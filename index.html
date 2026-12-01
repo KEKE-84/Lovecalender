@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090817">
+  <title>365 روز با طنین — A little universe for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Estedad:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#090817; --ink:#f7efff; --muted:#b7a9cf; --pink:#f0a8d7;
+      --lilac:#bba5ff; --cyan:#9bdcf5; --glass:rgba(22,18,47,.56);
+      --line:rgba(220,205,255,.15); --gold:#f3d9aa;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; min-height:100vh; color:var(--ink); overflow-x:hidden;
+      background:
+        radial-gradient(ellipse at 18% 18%,rgba(107,67,170,.25),transparent 38%),
+        radial-gradient(ellipse at 83% 30%,rgba(50,91,157,.22),transparent 34%),
+        radial-gradient(ellipse at 50% 95%,rgba(131,61,125,.18),transparent 42%),
+        linear-gradient(145deg,#090817 0%,#100d27 52%,#090817 100%);
+      font-family:"Estedad",Tahoma,sans-serif;
+    }
+    #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+    .nebula{position:fixed;z-index:-2;pointer-events:none;filter:blur(58px);opacity:.28;border-radius:50%;animation:drift 22s ease-in-out infinite alternate}
+    .nebula.one{width:38vw;height:34vw;min-width:260px;min-height:260px;left:-12vw;top:15vh;background:radial-gradient(circle,#9c61d9,transparent 68%)}
+    .nebula.two{width:42vw;height:38vw;min-width:300px;min-height:300px;right:-15vw;top:38vh;background:radial-gradient(circle,#427fc1,transparent 68%);animation-duration:29s}
+    .nebula.three{width:32vw;height:30vw;min-width:250px;min-height:250px;left:34vw;bottom:-20vw;background:radial-gradient(circle,#b65eae,transparent 68%);animation-duration:25s}
+    @keyframes drift{to{transform:translate(5vw,-4vh) scale(1.13)}}
+    .shooting{position:fixed;width:110px;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:0;z-index:-1;transform:rotate(-32deg);animation:shoot 9s linear infinite}
+    .shooting.s1{top:18%;left:10%;animation-delay:2s}.shooting.s2{top:56%;right:12%;animation-delay:6s}
+    @keyframes shoot{0%,78%{opacity:0;transform:translate(0,0) rotate(-32deg)}80%{opacity:.8}100%{opacity:0;transform:translate(180px,110px) rotate(-32deg)}}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:27px 0 12px}
+    .brand{font-family:"DM Sans",sans-serif;letter-spacing:.22em;font-size:11px;color:#d9c9f4;direction:ltr}
+    .brand b{color:var(--pink);font-weight:500}
+    .sound{border:1px solid var(--line);background:rgba(255,255,255,.045);color:#e8dcfa;border-radius:999px;padding:9px 14px;font:inherit;font-size:12px;cursor:pointer;transition:.25s}
+    .sound:hover{background:rgba(255,255,255,.1);border-color:#bba5ff66}
+    .hero{text-align:center;padding:56px 0 30px;position:relative}
+    .eyebrow{font-family:"DM Sans",sans-serif;letter-spacing:.24em;font-size:10px;color:#c5b3e8;direction:ltr;margin-bottom:20px}
+    h1{font-size:clamp(35px,6vw,65px);font-weight:400;line-height:1.55;margin:0;text-shadow:0 0 35px #c38dfd40}
+    h1 .name{color:#f2c0e4}
+    .subtitle{font-size:14px;color:#c2b5d7;font-weight:300;margin:5px 0 0}
+    .orbit-wrap{height:190px;display:flex;align-items:center;justify-content:center;position:relative;margin:3px auto 8px}
+    .orbit{position:absolute;width:175px;height:72px;border:1px solid #d6c3ff30;border-radius:50%;transform:rotate(-22deg)}
+    .orbit.o2{width:210px;height:91px;transform:rotate(35deg);border-color:#e4b7df24}
+    .planet{width:112px;height:112px;border-radius:50%;position:relative;cursor:pointer;border:0;
+      background:radial-gradient(circle at 32% 28%,#fff0ff 0%,#d9b2f6 9%,#956ac8 30%,#503b8a 60%,#171638 83%);
+      box-shadow:inset -17px -13px 25px #07071d99, inset 7px 5px 15px #fff5ff8a,0 0 35px #a77be9a0,0 0 90px #9d68e655;
+      animation:float 5s ease-in-out infinite;z-index:2
+    }
+    .planet:before{content:"";position:absolute;inset:15px 20px 55px 13px;border-radius:50%;background:#fff;filter:blur(17px);opacity:.55}
+    .planet:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#fce7ff;top:24px;left:31px;box-shadow:0 0 18px 7px #f4d8ff88}
+    @keyframes float{50%{transform:translateY(-9px)}}
+    .planet-hint{position:absolute;bottom:2px;font-size:11px;color:#c4b5df}
+    .daily-card,.calendar-card{background:linear-gradient(135deg,rgba(35,27,66,.72),rgba(17,19,47,.65));border:1px solid var(--line);box-shadow:0 18px 70px #03020b55,inset 0 1px #ffffff0b;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:25px}
+    .daily-card{width:min(650px,100%);margin:0 auto;padding:27px 30px 25px;position:relative;overflow:hidden}
+    .daily-card:before{content:"";position:absolute;width:230px;height:230px;right:-110px;top:-150px;background:#bd8de8;filter:blur(85px);opacity:.17}
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#c7b9df;font-size:11px}
+    .day-label{font-family:"DM Sans",sans-serif;direction:ltr;letter-spacing:.12em;color:#e5c4e7}
+    .today-dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:#e8a9d8;box-shadow:0 0 12px #f3a9dc;margin-left:7px}
+    .daily-card h2{font-size:23px;font-weight:400;margin:23px 0 10px}
+    .question{font-size:15px;line-height:2.1;color:#e0d5ed;font-weight:300;min-height:60px}
+    .reveal{margin-top:20px;border:1px solid #d8b8f255;border-radius:999px;padding:11px 22px;background:linear-gradient(100deg,#9870c8aa,#b76cae88);color:white;font-family:inherit;font-size:13px;cursor:pointer;box-shadow:0 5px 25px #9b6cc533;transition:.25s}
+    .reveal:hover{transform:translateY(-2px);box-shadow:0 8px 30px #b77bd866}
+    .hidden-note{display:none;margin-top:18px;padding:16px;border-radius:16px;background:#ffffff09;border:1px solid #ffffff12;color:#f0dff2;font-size:14px;line-height:2}
+    .hidden-note.show{display:block;animation:fade .5s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .progress-area{width:min(650px,100%);margin:24px auto 0}
+    .progress-head{display:flex;justify-content:space-between;color:#b9acca;font-size:11px;margin-bottom:9px}
+    .progress{height:4px;background:#ffffff18;border-radius:20px;overflow:hidden}
+    .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9e84ed,#efa9d6);box-shadow:0 0 12px #dca5ed;transition:width .5s}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin:76px 0 18px;gap:16px}
+    .section-head h3{font-size:22px;font-weight:400;margin:0}
+    .section-head p{font-size:11px;color:#a99bbb;margin:5px 0 0}
+    .calendar-card{padding:23px}
+    .calendar-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:#c8b9dc;font-size:12px}
+    .calendar-meta strong{font-family:"DM Sans",sans-serif;font-weight:500;letter-spacing:.12em;direction:ltr;color:#e8d8fa}
+    .days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+    .day{aspect-ratio:1;border:1px solid #ffffff10;border-radius:13px;background:#ffffff06;color:#9e92b6;font-family:"DM Sans",sans-serif;font-size:12px;position:relative;display:grid;place-items:center}
+    .day.unlocked{background:linear-gradient(145deg,#8c6bb333,#b76ba633);border-color:#d6a8ef45;color:#f7eaff;cursor:pointer}
+    .day.current{border-color:#f0b5df;box-shadow:0 0 0 1px #f0b5df55,0 0 20px #c879c344;color:white}
+    .day.current:after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:#f5c2e8;bottom:5px;box-shadow:0 0 8px #f5c2e8}
+    .day.locked:before{content:"✦";font-size:9px;color:#6e6389}
+    .day.selected{outline:2px solid #d5b5ff;outline-offset:2px}
+    .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:#a99bbb;font-size:10px}
+    .legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:7px;background:#b98ce6}
+    .legend .locked-key:before{background:#615775}.legend .today-key:before{background:#f0b5df}
+    footer{text-align:center;padding:58px 0 35px;color:#8f83a6;font-size:11px}
+    footer .heart{color:#e9a6d4;font-size:15px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#211a3a;border:1px solid #ffffff22;border-radius:999px;padding:10px 17px;color:#eee2fa;font-size:12px;transition:.3s;pointer-events:none;white-space:nowrap}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:600px){
+      .wrap{width:min(100% - 26px,600px)}header{padding-top:19px}.hero{padding-top:42px}
+      .orbit-wrap{height:165px}.planet{width:96px;height:96px}.orbit{width:150px}.orbit.o2{width:180px}
+      .daily-card{padding:23px 19px;border-radius:21px}.daily-card h2{font-size:21px}
+      .section-head{margin-top:58px}.calendar-card{padding:15px}.days-grid{gap:6px}.day{border-radius:10px;font-size:11px}
+      .subtitle{font-size:12px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="nebula one"></div><div class="nebula two"></div><div class="nebula three"></div>
+  <div class="shooting s1"></div><div class="shooting s2"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">365 <b>·</b> DAYS WITH TANIN</div>
+      <button class="sound" id="soundBtn" type="button" aria-label="پخش یا توقف موسیقی">♫ &nbsp; صدای فضا</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">A LITTLE UNIVERSE, JUST FOR YOU</div>
+        <h1>سلام <span class="name">طنین</span> جونم <span aria-hidden="true">♡</span></h1>
+        <p class="subtitle">توی این جهان بزرگ، یه گوشه‌ی کوچیک فقط مال توئه.</p>
+        <div class="orbit-wrap" aria-label="سیاره‌ای در فضای ستاره‌ای">
+          <div class="orbit"></div><div class="orbit o2"></div>
+          <button class="planet" id="planet" aria-label="باز کردن پیام امروز"></button>
+          <div class="planet-hint">برای کشف پیام امروز، روی سیاره بزن</div>
+        </div>
+
+        <article class="daily-card" id="dailyCard">
+          <div class="card-top">
+            <span><i class="today-dot"></i>یک چیز کوچولو برای امروز</span>
+            <span class="day-label" id="dayLabel">DAY 001 / 365</span>
+          </div>
+          <h2 id="promptTitle">امروز یه سؤال کوچولو دارم...</h2>
+          <div class="question" id="promptText">اگه می‌تونستی یکی از خاطره‌هامون رو دوباره زندگی کنی، کدوم رو انتخاب می‌کردی؟</div>
+          <button class="reveal" id="revealBtn" type="button">باز کردن یادداشت امروز ✧</button>
+          <div class="hidden-note" id="hiddenNote">این فقط یه بهونه‌ست که بهت بگم خوشحالم که توی جهان منی. دوستت دارم، طنین جونم. ♡</div>
+        </article>
+
+        <div class="progress-area">
+          <div class="progress-head"><span>سفر کوچولوی ما</span><span id="progressText">روز ۱ از ۳۶۵</span></div>
+          <div class="progress"><span id="progressBar"></span></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div><h3>نقشه‌ی آسمون ما</h3><p>هر روز، یک ستاره‌ی تازه به این آسمون اضافه می‌شه.</p></div>
+          <div class="eyebrow" style="margin:0">OUR LITTLE CONSTELLATION</div>
+        </div>
+        <div class="calendar-card">
+          <div class="calendar-meta"><span>روزهایی که با هم ساختیم</span><strong>01 — 365</strong></div>
+          <div class="days-grid" id="daysGrid" aria-label="تقویم ۳۶۵ روزه"></div>
+          <div class="legend"><span>روزهای بازشده</span><span class="today-key">امروز</span><span class="locked-key">روزهای آینده</span></div>
+        </div>
+      </section>
+    </main>
+    <footer>made of stardust, and a little bit of love <span class="heart">♡</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+
+  <!-- فایل موسیقی را در مسیر music/ambient.mp3 داخل GitHub قرار بده -->
+  <audio id="bgMusic" preload="none" loop>
+    <source src="music/ambient.mp3" type="audio/mpeg">
+  </audio>
+  <script>
+    // تاریخ شروع را به فرمت YYYY-MM-DD عوض کن؛ فعلاً روی تاریخ امروز تنظیم شده.
+    const START_DATE = "2026-12-01";
+
+    const prompts = [
+      ["امروز یه سؤال کوچولو دارم...", "اگه می‌تونستی یکی از خاطره‌هامون رو دوباره زندگی کنی، کدوم رو انتخاب می‌کردی؟"],
+      ["یه اعتراف کوچولو...", "اولین چیزی که باعث شد از من خوشت بیاد چی بود؟"],
+      ["امروز نوبت خیال‌پردازیه", "اگه همین الان می‌تونستیم بریم هر جای دنیا، کجا رو انتخاب می‌کردی؟"],
+      ["یه چیز که شاید ندونی", "یکی از چیزهایی که تو انجام می‌دی و ناخودآگاه لبخند میار‌ه روی صورتم چیه؟"],
+      ["بیا یه خاطره بسازیم", "دوست داری دفعه‌ی بعد که همدیگه رو دیدیم، چه کار تازه‌ای با هم انجام بدیم؟"],
+      ["سؤال امشب زیر نور ستاره‌ها", "کدوم آهنگ بیشتر از همه تو رو یاد ما می‌اندازه؟"],
+      ["یه آرزوی کوچیک", "دوست داری یک سال دیگه همین موقع، چه خاطره‌ای به خاطراتمون اضافه شده باشه؟"]
+    ];
+    const noteMessages = [
+      "این فقط یه بهونه‌ست که بهت بگم خوشحالم که توی جهان منی. دوستت دارم، طنین جونم. ♡",
+      "اگه قرار بود از بین تمام اتفاق‌های دنیا یکی رو دوباره انتخاب کنم، باز هم دوست داشتم مسیرم به تو برسه. ♡",
+      "بعضی آدم‌ها شبیه خونه‌ان؛ نه به خاطر یک جای خاص، به خاطر حسی که کنارشون داری. تو برای من یه همچین حسی داری."
+    ];
+
+    const start = new Date(START_DATE + "T00:00:00");
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const dayNo = Math.max(1, Math.min(365, Math.floor((today - start) / 86400000) + 1));
+    const validDay = today >= start ? dayNo : 1;
+    const prompt = prompts[(validDay - 1) % prompts.length];
+
+    const grid = document.getElementById("daysGrid");
+    const title = document.getElementById("promptTitle");
+    const question = document.getElementById("promptText");
+    const label = document.getElementById("dayLabel");
+    const note = document.getElementById("hiddenNote");
+    const revealBtn = document.getElementById("revealBtn");
+    const toast = document.getElementById("toast");
+    let selectedDay = validDay;
+
+    function dayContent(n) {
+      const p = prompts[(n - 1) % prompts.length];
+      return { title:p[0], question:p[1], note:noteMessages[(n - 1) % noteMessages.length] };
+    }
+    function renderDay(n) {
+      selectedDay = n;
+      const data = dayContent(n);
+      title.textContent = data.title;
+      question.textContent = data.question;
+      label.textContent = `DAY ${String(n).padStart(3,"0")} / 365`;
+      note.textContent = data.note;
+      note.classList.remove("show");
+      revealBtn.textContent = "باز کردن یادداشت امروز ✧";
+      document.querySelectorAll(".day").forEach(el => el.classList.toggle("selected", Number(el.dataset.day) === n));
+    }
+    for (let i=1;i<=365;i++) {
+      const b = document.createElement("button");
+      b.type="button"; b.className="day " + (i<=validDay ? "unlocked" : "locked");
+      if(i===validDay)b.classList.add("current");
+      b.dataset.day=i; b.textContent=String(i).padStart(3,"0");
+      b.setAttribute("aria-label", i<=validDay ? `روز ${i}` : `روز ${i} هنوز قفل است`);
+      if(i<=validDay)b.addEventListener("click",()=>renderDay(i));
+      else b.addEventListener("click",()=>showToast("این ستاره هنوز نوبتش نرسیده؛ هر روز یکی باز می‌شه ✨"));
+      grid.appendChild(b);
+    }
+    renderDay(validDay);
+    document.getElementById("progressText").textContent=`روز ${validDay} از ۳۶۵`;
+    document.getElementById("progressBar").style.width=(validDay/365*100)+"%";
+
+    function openNote(){
+      note.classList.toggle("show");
+      revealBtn.textContent=note.classList.contains("show")?"بستن یادداشت":"باز کردن یادداشت امروز ✧";
+    }
+    revealBtn.addEventListener("click",openNote);
+    document.getElementById("planet").addEventListener("click",()=>{openNote();document.getElementById("dailyCard").scrollIntoView({behavior:"smooth",block:"center"});});
+
+    let toastTimer;
+    function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400)}
+
+    // ستاره‌های متحرک پس‌زمینه
+    const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");
+    let stars=[],w=0,h=0,raf;
+    function resize(){
+      const dpr=Math.min(window.devicePixelRatio||1,2);
+      w=window.innerWidth;h=window.innerHeight;
+      canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+"px";canvas.style.height=h+"px";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      stars=Array.from({length:Math.min(190,Math.floor(w*h/6500))},()=>({
+        x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.25+.2,
+        a:Math.random()*.55+.2,s:Math.random()*.012+.002,p:Math.random()*Math.PI*2
+      }));
+    }
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      for(const s of stars){
+        s.p+=s.s;
+        const alpha=s.a*(.65+.35*Math.sin(s.p));
+        ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(235,222,255,${alpha})`;ctx.fill();
+        if(s.r>1.15){ctx.beginPath();ctx.arc(s.x,s.y,s.r*3,0,Math.PI*2);ctx.fillStyle=`rgba(177,145,255,${alpha*.08})`;ctx.fill()}
+      }
+      raf=requestAnimationFrame(draw);
+    }
+    resize();draw();window.addEventListener("resize",resize);
+
+    // پخش موسیقی Ambient واقعی از فایل music/ambient.mp3
+    const music = document.getElementById("bgMusic");
+    const soundBtn = document.getElementById("soundBtn");
+    let fadeTimer = null;
+    music.volume = 0;
+
+    function fadeVolume(target, duration = 1100) {
+      clearInterval(fadeTimer);
+      const steps = 22;
+      const startVolume = music.volume;
+      const delta = (target - startVolume) / steps;
+      let step = 0;
+      fadeTimer = setInterval(() => {
+        step++;
+        music.volume = Math.max(0, Math.min(0.38, startVolume + delta * step));
+        if (step >= steps) {
+          clearInterval(fadeTimer);
+          music.volume = target;
+          if (target === 0) music.pause();
+        }
+      }, duration / steps);
+    }
+
+    soundBtn.addEventListener("click", async () => {
+      if (music.paused) {
+        try {
+          await music.play(); // پخش فقط پس از لمس دکمه؛ مطابق محدودیت مرورگرها
+          fadeVolume(0.38);
+          soundBtn.textContent = "♫  توقف موسیقی";
+          soundBtn.setAttribute("aria-label", "توقف موسیقی");
+        } catch (error) {
+          showToast("فایل موسیقی پیدا نشد؛ مسیر music/ambient.mp3 را بررسی کن");
+          console.error("Music playback failed:", error);
+        }
+      } else {
+        fadeVolume(0);
+        soundBtn.textContent = "♫  صدای فضا";
+        soundBtn.setAttribute("aria-label", "پخش موسیقی");
+      }
+    });
+
+    music.addEventListener("ended", () => {
+      // loop معمولاً اجازه رسیدن به این رویداد را نمی‌دهد؛ اینجا برای اطمینان است.
+      soundBtn.textContent = "♫  صدای فضا";
+    });
+
+    window.addEventListener("pagehide", () => {
+      music.pause();
+    });
+  </script>
+</body>
+</html>
